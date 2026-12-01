@@ -18,7 +18,7 @@
  <div class="hero"><div><p class="eyebrow">THE CITY IS YOURS</p><h1>POWER UP.<br><em>RACE THE CITY.</em></h1>
  <p>Explore a huge neon-lit city, master your drift and build your dream garage.</p>
  <button class="primary" data-go="race">ENTER THE CITY →</button><button class="secondary" data-go="garage">OPEN GARAGE</button></div>
- <div class="hero-car">🏎️<small>OWN THE NIGHT</small></div></div>
+ <div class="hero-car-wrap"><div class="hero-glow"></div><div class="hero-car">🏎️</div><div class="hero-car-tag">01 <span>OWN THE NIGHT</span></div><div class="hero-orbit"></div></div></div>
  <div class="stats"><div>🏆 <b id="wins">0</b><small>RACES WON</small></div><div>🚘 <b id="owned">1</b><small>CARS OWNED</small></div><div>⚡ <b id="best">120</b><small>BEST POWER</small></div></div>
 </section>
 <section id="race" class="screen">
@@ -42,8 +42,32 @@
 </section>
 <section id="garage" class="screen">
  <div class="heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>THE GARAGE</h2></div><button class="close" data-go="home">✕</button></div>
- <div class="garage"><div class="panel preview"><div id="car-emoji" class="big-car">🏎️</div><h3 id="car-name">Starter Coupe</h3><small>ENGINE POWER</small><div id="car-power" class="power">120 HP</div><button id="upgrade" class="primary">UPGRADE · 🪙 <span id="cost">50</span></button><p id="upgrade-note" class="hint"></p></div>
- <div class="panel"><div class="list-head"><b>CAR COLLECTION</b><small id="collection">1 / 8 OWNED</small></div><div id="car-list" class="car-list"></div></div></div>
+ <div class="garage-shell">
+  <div class="garage-scene">
+   <div class="garage-sign">CPR <span>PERFORMANCE GARAGE</span></div>
+   <div class="garage-lights"><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="garage-floor"></div>
+   <div class="showcase">
+    <div class="showcase-car" id="car-emoji">🏎️</div>
+    <div class="showcase-info">
+     <p class="eyebrow" id="car-status">YOUR ACTIVE VEHICLE</p>
+     <h3 id="car-name">Starter Coupe</h3>
+     <div class="spec-grid" id="spec-grid">
+      <div><small>POWER</small><b id="car-power">120 HP</b></div>
+      <div><small>TOP SPEED</small><b id="car-speed">180 KM/H</b></div>
+      <div><small>HANDLING</small><b id="car-handling">72 / 100</b></div>
+      <div><small>ACCELERATION</small><b id="car-accel">7.2 SEC</b></div>
+     </div>
+     <div class="garage-actions">
+      <button id="upgrade" class="primary">UPGRADE · 🪙 <span id="cost">50</span></button>
+      <p id="upgrade-note" class="hint"></p>
+     </div>
+    </div>
+   </div>
+   <div class="car-strip-head"><b>VEHICLE LINEUP</b><small id="collection">1 / 8 OWNED</small></div>
+   <div id="car-list" class="car-strip"></div>
+  </div>
+ </div>
 </section>
 <section id="settings" class="screen">
  <div class="heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>SETTINGS</h2></div><button class="close" data-go="home">✕</button></div>
