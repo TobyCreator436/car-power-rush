@@ -1,33 +1,44 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101522"><title>Car Power Rush</title><link rel="stylesheet" href="style.css">
-</head><body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e1b">
+<title>Car Power Rush</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
 <div class="app">
 <header><div class="logo">⚡ CAR POWER <b>RUSH</b></div><div class="coins">🪙 <b id="coins">250</b></div></header>
 <main>
 <section id="home" class="screen active">
- <div class="hero"><div><p class="eyebrow">BUILD YOUR DREAM GARAGE</p><h1>POWER UP.<br><em>RACE AHEAD.</em></h1>
- <p>Collect cars, upgrade their engines and beat rivals in quick street races.</p>
- <button class="primary" data-go="race">START RACING →</button><button class="secondary" data-go="garage">OPEN GARAGE</button></div>
- <div class="hero-car">🏎️<small>YOUR NEXT RIDE IS WAITING</small></div></div>
+ <div class="hero"><div><p class="eyebrow">THE CITY IS YOURS</p><h1>POWER UP.<br><em>RACE THE CITY.</em></h1>
+ <p>Explore a huge neon-lit city, master your drift and build your dream garage.</p>
+ <button class="primary" data-go="race">ENTER THE CITY →</button><button class="secondary" data-go="garage">OPEN GARAGE</button></div>
+ <div class="hero-car">🏎️<small>OWN THE NIGHT</small></div></div>
  <div class="stats"><div>🏆 <b id="wins">0</b><small>RACES WON</small></div><div>🚘 <b id="owned">1</b><small>CARS OWNED</small></div><div>⚡ <b id="best">120</b><small>BEST POWER</small></div></div>
 </section>
 <section id="race" class="screen">
- <div class="heading"><div><p class="eyebrow">STREET CHALLENGE</p><h2>READY, SET, GO!</h2></div><button class="close" data-go="home">✕</button></div>
- <div class="panel"><div class="race-top"><span>1 VS 1 SPRINT</span><b id="race-status">WAITING AT THE LINE</b></div>
- <div class="track-scene" aria-label="Three dimensional sprint track with two cars at the starting grid">
-  <div class="skyline"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="grandstand grandstand-left"></div><div class="grandstand grandstand-right"></div>
-  <div class="road"><div class="road-edge edge-left"></div><div class="road-edge edge-right"></div><div class="lane-mark mark-one"></div><div class="lane-mark mark-two"></div><div class="grid-line"></div><div class="finish"></div></div>
-  <div class="start-gantry"><div class="gantry-bar"><span class="light" id="light-1"></span><span class="light" id="light-2"></span><span class="light" id="light-3"></span><span class="light" id="light-4"></span><span class="light" id="light-5"></span></div></div>
-  <div id="countdown" class="countdown" aria-live="assertive"></div>
-  <div class="car3d player-car" id="player"><span class="car-shadow"></span><span class="car-body"><i class="car-cabin"></i><i class="car-stripe"></i><i class="wheel front-wheel"></i><i class="wheel rear-wheel"></i><i class="headlight"></i></span><b>YOU</b></div>
-  <div class="car3d rival-car" id="rival"><span class="car-shadow"></span><span class="car-body"><i class="car-cabin"></i><i class="car-stripe"></i><i class="wheel front-wheel"></i><i class="wheel rear-wheel"></i><i class="headlight"></i></span><b>RIVAL</b></div>
-  <div class="track-hud">NIGHT SPRINT <span>● LIVE</span></div>
+ <div class="heading"><div><p class="eyebrow">OPEN-WORLD NIGHT DRIVE</p><h2>NEON CITY</h2></div><button class="close" data-go="home">✕</button></div>
+ <div class="game-panel">
+  <div class="race-top"><span id="race-status">READY TO DRIVE</span><b id="race-clock">00:00</b></div>
+  <div id="game-wrap">
+   <canvas id="game-canvas" aria-label="3D night city driving game"></canvas>
+   <div class="hud"><div><small>SPEED</small><strong><span id="speed">0</span><i> KM/H</i></strong></div><div><small>DRIFT</small><strong id="drift-status">READY</strong></div><div><small>ZONE</small><strong>NEON CITY</strong></div></div>
+   <div id="start-overlay" class="start-overlay">
+    <div class="light-gantry"><span class="light" id="light-1"></span><span class="light" id="light-2"></span><span class="light" id="light-3"></span><span class="light" id="light-4"></span><span class="light" id="light-5"></span></div>
+    <div id="countdown" class="countdown">3</div>
+    <p id="start-message">GET READY</p>
+   </div>
+   <div class="controls-hint"><b>W</b> ACCELERATE <b>A</b><b>D</b> STEER <b>S</b> BRAKE <b>SPACE</b> HANDBRAKE</div>
+   <div id="mobile-controls" class="mobile-controls"><button data-key="KeyW">▲</button><div><button data-key="KeyA">◀</button><button data-key="Space">DRIFT</button><button data-key="KeyD">▶</button></div><button data-key="KeyS">▼</button></div>
+  </div>
+  <div class="race-bottom"><span id="result">Follow the roads, explore the city and practice your drifts.</span><button id="race-btn" class="primary">START LIGHTS 🏁</button></div>
  </div>
- <div class="versus"><div><small>YOUR POWER</small><b id="your-power">120 HP</b></div><strong>VS</strong><div><small>RIVAL POWER</small><b id="enemy-power">100 HP</b></div></div>
- <p id="result" class="result">Pick a race and prove your power.</p><div class="center"><button id="race-btn" class="primary">START RACE 🏁</button></div></div>
- <p class="hint">Your engine power improves your chance of winning. Upgrade in the garage!</p>
+ <p class="hint">W accelerate · A/D steer · S brake · Space handbrake. Combine Space + A/D to drift.</p>
 </section>
 <section id="garage" class="screen">
  <div class="heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>THE GARAGE</h2></div><button class="close" data-go="home">✕</button></div>
@@ -40,6 +51,8 @@
  <div class="reset-row"><span><b>Game progress</b><small>Saved on this device</small></span><button id="reset" class="danger">RESET SAVE</button></div></div>
 </section>
 </main>
-<nav><button data-go="home" class="active">⌂<small>HOME</small></button><button data-go="race">🏁<small>RACE</small></button><button data-go="garage">🚘<small>GARAGE</small></button><button data-go="settings">⚙<small>SETTINGS</small></button></nav>
+<nav><button data-go="home" class="active">⌂<small>HOME</small></button><button data-go="race">🌃<small>DRIVE</small></button><button data-go="garage">🚘<small>GARAGE</small></button><button data-go="settings">⚙<small>SETTINGS</small></button></nav>
 <div id="toast" role="status"></div>
-</div><script src="script.js"></script></body></html>
+</div>
+<script type="module" src="script.js"></script>
+</body></html>
